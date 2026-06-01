@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tim Frazer — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/colors_and_type.css" />
+<style>
+  :root {
+    /* Print geometry — US Letter at 96dpi */
+    --page-w: 8.5in;
+    --page-pad-x: 0.66in;
+    --page-pad-y: 0.5in;
+    /* Resume-local type scale (tuned for dense, print-legible 2pp) */
+    --rs-name: 41px;
+    --rs-section: 11px;   /* uppercase label */
+    --rs-role: 14.5px;
+    --rs-meta: 11px;
+    --rs-body: 11.2px;
+    --rs-lead: 13px;       /* the Lora summary */
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e9e4e1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Screen presentation: paper sheet on a soft neutral backdrop */
+  .stage {
+    padding: 40px 16px 64px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .sheet {
+    width: var(--page-w);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 1px 2px rgb(28 28 30 / .10), 0 24px 60px rgb(28 28 30 / .18);
+    position: relative;
+    padding: var(--page-pad-y) var(--page-pad-x) calc(var(--page-pad-y) + 8px);
+    overflow: hidden;
+  }
+
+  /* ============================ HEADER ============================ */
+  header.masthead {
+    position: relative;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Ghosted four-bar mark — the diagonal motif, anchored top-right */
+  .ghost-mark {
+    position: absolute;
+    top: -38px;
+    right: -34px;
+    width: 230px;
+    height: 230px;
+    opacity: .05;
+    pointer-events: none;
+    transform: rotate(0deg);
+  }
+  .ghost-mark img { width: 100%; height: 100%; display: block; }
+
+  .mark-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  .mark-row .icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+  }
+  .mark-row .icon img { width: 100%; height: 100%; display: block; }
+  .mark-row .eyebrow {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
+  }
+
+  h1.name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--rs-name);
+    line-height: 1.0;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--color-ink);
+  }
+
+  .title-line {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: .005em;
+    color: var(--color-mountain);
+    margin-top: 10px;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: var(--rs-meta);
+    color: var(--fg-muted);
+  }
+  .contact a { color: var(--fg-muted); text-decoration: none; }
+  .contact a:hover { color: var(--color-mountain); text-decoration: underline; text-underline-offset: 2px; }
+  .contact .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-40); display: inline-block; }
+
+  /* ============================ LEAD / SUMMARY ============================ */
+  .lead {
+    font-family: var(--font-text);
+    font-weight: 400;
+    font-size: var(--rs-lead);
+    line-height: 1.45;
+    color: var(--ink-80);
+    max-width: 6.6in;
+    margin: 0 0 var(--space-4);
+    text-wrap: pretty;
+  }
+  .lead strong { font-weight: 600; color: var(--color-ink); }
+
+  /* ============================ SECTIONS ============================ */
+  section { margin-bottom: var(--space-4); }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--space-3);
+  }
+  .section-head .tick {
+    width: 9px; height: 9px; flex: none;
+    background: var(--color-mountain);
+    /* slim parallelogram echoing the mark */
+    clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
+  }
+  .section-head h2 {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: var(--rs-section);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1;
+  }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ============================ EXPERIENCE ENTRIES ============================ */
+  .entry {
+    margin-bottom: 8px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 3px;
+  }
+  .entry-head .role {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--rs-role);
+    letter-spacing: -0.003em;
+    color: var(--color-ink);
+    line-height: 1.25;
+  }
+  .entry-head .org {
+    color: var(--color-mountain);
+    font-weight: 500;
+  }
+  .entry-head .org::before {
+    content: "·";
+    color: var(--ink-40);
+    margin: 0 7px 0 5px;
+    font-weight: 400;
+  }
+  .entry-head .date {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    color: var(--fg-subtle);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .context {
+    font-family: var(--font-text);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    margin: 0 0 7px;
+  }
+  .context .em { font-style: normal; font-weight: 600; color: var(--ink-80); }
+
+  ul.bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul.bullets > li {
+    position: relative;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: var(--rs-body);
+    line-height: 1.36;
+    color: var(--ink-80);
+    padding-left: 16px;
+    margin-bottom: 2px;
+    text-wrap: pretty;
+  }
+  ul.bullets > li:last-child { margin-bottom: 0; }
+  ul.bullets > li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 6px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--color-mountain);
+  }
+  ul.bullets > li .lead-label { font-weight: 600; color: var(--color-ink); }
+
+  /* sub-engagements (consulting) get a serif lead-in name */
+  .sub-name { font-weight: 600; color: var(--color-ink); }
+  .sub-meta { font-family: var(--font-ui); font-size: 9.5px; font-weight: 500; letter-spacing: .02em; color: var(--fg-subtle); }
+  .edu-label { color: var(--fg-subtle); font-weight: 500; }
+
+  /* ============================ TWO-UP GRID (lower sections) ============================ */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5) var(--space-8);
+  }
+
+  /* Talks / public work */
+  .talk { margin-bottom: var(--space-4); break-inside: avoid; }
+  .talk:last-child { margin-bottom: 0; }
+  .talk-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .talk-head .t {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 12.5px;
+    color: var(--color-ink);
+    line-height: 1.3;
+  }
+  .talk-head .date {
+    font-family: var(--font-ui); font-weight: 500; font-size: 10.5px;
+    color: var(--fg-subtle); white-space: nowrap; text-align: right;
+  }
+  .talk .venue {
+    font-family: var(--font-ui); font-size: 10.5px; color: var(--color-mountain);
+    margin: 1px 0 5px;
+  }
+  .talk .venue a { color: var(--color-mountain); text-decoration: none; }
+  .talk-desc {
+    font-family: var(--font-text); font-style: italic; font-size: 11px; line-height: 1.4;
+    color: var(--fg-muted); margin: 0 0 5px;
+  }
+
+  /* Skills definition list */
+  .skills { display: grid; grid-template-columns: 92px 1fr; gap: 7px 14px; }
+  .skills dt {
+    font-family: var(--font-ui); font-weight: 500; font-size: 10px;
+    text-transform: uppercase; letter-spacing: .1em; color: var(--fg-subtle);
+    padding-top: 1px;
+  }
+  .skills dd {
+    margin: 0;
+    font-family: var(--font-ui); font-weight: 400; font-size: 11px; line-height: 1.45;
+    color: var(--ink-80);
+  }
+
+  /* compact items (teaching, education) */
+  .item { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; margin-bottom: 9px; }
+  .item:last-child { margin-bottom: 0; }
+  .item .what { font-family: var(--font-display); font-weight: 500; font-size: 12.5px; color: var(--color-ink); line-height: 1.3; }
+  .item .who { color: var(--color-mountain); }
+  .item .who::before { content: "·"; color: var(--ink-40); margin: 0 6px; }
+  .item .date { font-family: var(--font-ui); font-weight: 500; font-size: 10.5px; color: var(--fg-subtle); white-space: nowrap; text-align: right; }
+  .item .note { grid-column: 1 / -1; font-family: var(--font-ui); font-size: 10.5px; line-height: 1.4; color: var(--fg-muted); margin-top: 1px; }
+
+  .edu-line {
+    font-family: var(--font-ui); font-weight: 400; font-size: 11.5px; line-height: 1.6;
+    color: var(--ink-80);
+  }
+  .edu-line .sep { color: var(--ink-40); margin: 0 8px; }
+
+  /* ============================ FOOTER / SIGN-OFF ============================ */
+  .signoff {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .signoff .wordmark { height: 18px; opacity: .9; }
+  .signoff .wordmark img { height: 100%; display: block; }
+  .signoff .tagline {
+    font-family: var(--font-ui); font-size: 9.5px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--fg-subtle);
+  }
+
+  /* ============================ PRINT BUTTON (screen only) ============================ */
+  .print-action {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px 11px 15px;
+    background: var(--color-mountain);
+    color: var(--color-paper);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: .005em;
+    cursor: pointer;
+    box-shadow: var(--shadow-2);
+    transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-quick) var(--ease-out);
+  }
+  .print-action:hover { box-shadow: var(--shadow-3); }
+  .print-action:active { transform: translateY(1px); box-shadow: var(--shadow-1); }
+  .print-action:focus-visible { outline: none; box-shadow: var(--shadow-focus), var(--shadow-2); }
+  .print-action svg { width: 16px; height: 16px; display: block; }
+
+  /* ============================ PRINT ============================ */
+  @page {
+    size: Letter;
+    margin: 0.5in;
+  }
+  @media print {
+    html, body { background: #fff; }
+    .print-action { display: none !important; }
+    .stage { padding: 0; display: block; }
+    .sheet {
+      width: auto;
+      box-shadow: none;
+      padding: 0;
+      overflow: visible;
+    }
+    .ghost-mark { position: absolute; }
+  }
+</style>
+</head>
+<body class="lbh-baseline">
+  <button class="print-action" type="button" onclick="window.print()" aria-label="Save resume as PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9V3h12v6"></path>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path>
+      <rect x="6" y="14" width="12" height="7" rx="1"></rect>
+    </svg>
+    Save as PDF
+  </button>
+  <div class="stage">
+    <main class="sheet" data-screen-label="Resume">
+
+      <!-- ===================== MASTHEAD ===================== -->
+      <header class="masthead">
+        <div class="ghost-mark" aria-hidden="true"><img src="assets/Logo-Icon-Only-Black.svg" alt="" /></div>
+
+        <div class="mark-row">
+          <span class="icon"><img src="assets/Logo-Icon-Only-Color.svg" alt="Tim Frazer mark" /></span>
+          <span class="eyebrow">DATA LEADERSHIP</span>
+        </div>
+
+        <h1 class="name">Tim Frazer</h1>
+        <div class="title-line">Director of Data Engineering &amp; Analytics · Data Architecture · AI/ML · Analytics</div>
+
+        <div class="contact">
+          <span>Philadelphia, PA</span>
+          <span class="dot"></span>
+          <a href="mailto:hi@timothyfrazer.com">hi@timothyfrazer.com</a>
+          <span class="dot"></span>
+          <a href="tel:+16464349710">646-434-9710</a>
+          <span class="dot"></span>
+          <a href="https://linkedin.com/in/iamtimfrazer">linkedin.com/in/iamtimfrazer</a>
+        </div>
+      </header>
+
+      <!-- ===================== LEAD ===================== -->
+      <p class="lead" style="font-weight: 100; font-size: 16px">I build data platforms, teams, and focus on achieving business outcomes with data. Over the past ten years, I've gone from being the first data engineer at a multiple startups to leading teams of 12 or more people across data engineering, machine learning, and analytics, and experience working in enterprises. I've set up HIPAA-compliant data lakes for healthcare companies, built near-real-time data pipelines for large e-commerce businesses, and developed 90-day machine learning roadmaps that were successfully implemented.
+I'm often called in when a data team or platform is struggling to keep up or don't know where to start.</p>
+
+      <!-- ===================== EXPERIENCE ===================== -->
+      <section>
+        <div class="section-head">
+          <span class="tick"></span>
+          <h2>Experience</h2>
+          <span class="rule"></span>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Director of Data Engineering &amp; Analytics</span><span class="org">Trust &amp; Will</span></div>
+            <span class="date">Jun 2025 – Present</span>
+          </div>
+          <p class="context">Estate-planning platform — <span class="em">1M+ users, 20,000+ advisors, 200+ enterprise partners</span> incl. AARP, Fifth Third, LPL Financial, UBS &amp; USAA. EstateOS™ launched 2025 · CNBC Disruptor 50, Inc. 5000.</p>
+          <ul class="bullets">
+            <li>Run a lean data team — data engineer, analytics engineers, analysts, and a data PM on Bauplan, Snowflake, dbt, and Estuary.</li>
+            <li>Leading migration to an <span class="lead-label">Apache Iceberg lakehouse (Bauplan)</span> — the first AI-first data architecture of its kind at the company, with source-level ownership and reproducible data over time, and root-cause analysis as the operating model.</li>
+            <li>Designed RBAC and data-masking policies for PII-sensitive estate-planning data, partnering on the compliance program.</li>
+            <li>Ran a data &amp; AI maturity assessment on my own team found we were at Level 1 despite strong tooling (Cursor, Claude, Snowflake Cortex, Bauplan MCP). The gap was missing specification artifacts and data contracts, not tools.</li>
+            <li>Built a Data Value scoring framework and an Information Product Canvas with product owners to give the team a consistent way to prioritize.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Data Architect &amp; Engineer</span><span class="org">Little Big Things (Consulting)</span></div>
+            <span class="date">Jan 2022 – Present</span>
+          </div>
+          <ul class="bullets">
+            <li><span class="sub-name">Molecular You</span> — designed and built a HIPAA-compliant data lake from scratch (Snowflake, dbt, AWS, CI/CD). Two people, a tight budget, weeks not months. Built data masking and governance controls for sensitive health data in a scientific context.</li>
+            <li>Vanguard Charitable (Lead Data Architect · 2024–25) — documented and redesigned dataset architecture across multiple stakeholder domains and delivered a working AWS data-lake proof-of-concept showing what good data modeling looks like and doing real analytics could do.</li>
+            <li><span class="sub-name">Trust &amp; Will (pre-hire)</span> — gap analysis, team topology, and technical roadmap in three months. The engagement turned into the director role.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Director of Data Engineering</span><span class="org">Thrive Global</span></div>
+            <span class="date">Feb 2023 – Feb 2024</span>
+          </div>
+          <p class="context">Wellness platform — led data engineering, ML, and analytics across GCP, AWS, and Azure.</p>
+          <ul class="bullets">
+            <li>Grew the data engineering and ML team from <span class="lead-label">0 to 12</span> — senior engineers, analysts, and ML — and shipped production ML features to customers within the first 90 days.</li>
+            <li>Owned the full GCP data platform (BigQuery, dbt, Terraform, Dagster, Python) and set architecture and delivery standards for reliability, scalability, and ML-feature readiness.</li>
+            <li>Built a data governance and security strategy that lifted data quality to where the ML team could actually use it — not the state when I joined.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Lead Data Engineer / Manager</span><span class="org">Thrive Global</span></div>
+            <span class="date">Aug 2021 – Feb 2023</span>
+          </div>
+          <p class="context"><span class="em">First data engineering hire</span> at the company.</p>
+          <ul class="bullets">
+            <li>Scaled from 0 to 3 engineers while managing GCP, AWS, and Azure infrastructure as the user base grew from thousands to tens of thousands.</li>
+            <li>Built the first data-warehouse ingestion process and the data engineering foundation the rest of the platform was built on.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Senior Data Engineer</span><span class="org">Bonobos</span></div>
+            <span class="date">Oct 2019 – Aug 2021</span>
+          </div>
+          <p class="context">E-commerce — platform, pipelines, and data science infrastructure.</p>
+          <ul class="bullets">
+            <li>Migrated from Redshift/Luigi to Snowflake/Airflow — improved query performance and lowered ingestion costs using Snowpipes and AWS Lambda with Pydantic validation.</li>
+            <li>Built and managed a Kafka cluster for near-real-time CDC from the primary e-commerce platform.</li>
+            <li>Developed the AWS EMR and SageMaker deployment stack for the data science team.</li>
+            <li>Overhauled the dbt modeling process — testing, staging layers, documentation — and data reliability noticeably improved.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Senior Software Engineer</span><span class="org">Bonobos</span></div>
+            <span class="date">Oct 2017 – Oct 2019</span>
+          </div>
+          <ul class="bullets">
+            <li>Python, PostgreSQL, and API development for e-commerce systems. Owned data architecture and the messaging queue for the warehouse interface.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Applications Developer / ERP Analyst</span><span class="org">Kit and Ace</span></div>
+            <span class="date">Aug 2015 – May 2017</span>
+          </div>
+          <ul class="bullets">
+            <li>Built NetSuite applications for multi-warehouse inventory — cut order entry from days to minutes through warehouse integrations and scripting. Led development across multiple contractors.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <div><span class="role">Inventory &amp; Forecast Analyst (Manager)</span><span class="org">PAI Health</span></div>
+            <span class="date">Jun 2009 – Jul 2015</span>
+          </div>
+          <ul class="bullets">
+            <li>Built KPI frameworks across finance, sales, and operations. <span class="lead-label">50% increase</span> in order-processing speed through NetSuite automation and warehouse-connector work.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== THOUGHT LEADERSHIP ===================== -->
+      <section>
+        <div class="section-head">
+          <span class="tick"></span>
+          <h2>Thought Leadership &amp; Public Work</h2>
+          <span class="rule"></span>
+        </div>
+
+        <div class="talk">
+          <div class="talk-head">
+            <span class="t">The Data Engineer Career Ladder in 2026</span>
+            <span class="date">2026</span>
+          </div>
+          <div class="venue">Chris Gambill · Data Engineering Strategy — 52-min conversation</div>
+          <ul class="bullets">
+            <li>Data modeling still matters in the AI era — tools accelerate code generation but don't replace the judgment to design systems that hold up at scale.</li>
+            <li>The convergence of data and analytics engineering — boundaries are collapsing, and the T-shaped engineer who can talk to a domain expert is the one who ships.</li>
+            <li>Most orgs are stuck at Level 1 not because of tooling but because they haven't built the data contracts and specification artifacts agents and ML systems need.</li>
+          </ul>
+        </div>
+
+        <div class="talk">
+          <div class="talk-head">
+            <span class="t">Featured Practitioner</span>
+            <span class="date">2025</span>
+          </div>
+          <div class="venue">Seattle Data Guy · Benjamin Rogojan</div>
+          <p class="talk-desc">Featured as a Trust &amp; Will customer voice on modern data ingestion.</p>
+          <ul class="bullets">
+            <li>A data engineer's time is better spent on transformation and downstream business value than rewriting the same ingestion scripts. Let the platform handle the pipe.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== LOWER GRID: SKILLS / TEACHING / EDUCATION ===================== -->
+      <div class="grid-2">
+        <section style="margin-bottom:0;">
+          <div class="section-head">
+            <span class="tick"></span>
+            <h2>Technical Skills</h2>
+            <span class="rule"></span>
+          </div>
+          <dl class="skills">
+            <dt>Cloud</dt>
+            <dd>GCP (BigQuery, Dataflow, Pub/Sub, GCS), AWS (EMR, Lambda, SageMaker, S3), Azure</dd>
+            <dt>Languages</dt>
+            <dd>Python, SQL</dd>
+            <dt>Platform</dt>
+            <dd>dbt, Snowflake, BigQuery, Redshift, Airflow, Dagster, Estuary, Kafka, Apache Iceberg (Bauplan), Terraform</dd>
+            <dt>Governance</dt>
+            <dd>HIPAA, RBAC, data masking, data contracts, PII controls, data-quality frameworks</dd>
+          </dl>
+        </section>
+
+        <section style="margin-bottom:0;">
+          <div class="section-head">
+            <span class="tick"></span>
+            <h2>Teaching &amp; Mentorship</h2>
+            <span class="rule"></span>
+          </div>
+          <div class="item">
+            <div><span class="what">Associate Instructor, Data &amp; Python</span><span class="who">BrainStation</span></div>
+            <span class="date">Sep 2021 – Dec 2024</span>
+          </div>
+          <div class="item">
+            <div><span class="what">Data Leadership Mentor</span><span class="who">ADPList / PlatoHQ</span></div>
+            <span class="date">Aug 2022 – Nov 2024</span>
+            <div class="note">Mentored 50+ engineers, analysts, and directors across data engineering, architecture, and the IC-to-leadership transition.</div>
+          </div>
+
+          <div class="section-head" style="margin-top:var(--space-5);">
+            <span class="tick"></span>
+            <h2>Education &amp; Certifications</h2>
+            <span class="rule"></span>
+          </div>
+          <div class="edu-line">
+            Homeschool<span class="sep">·</span>Seth Godin's altMBA (2018)<span class="sep">·</span>Systems Thinking, Cornell
+          </div>
+          <div class="edu-line" style="margin-top:6px;">
+            <span class="edu-label">Certifications —</span> Data Science (BrainStation)<span class="sep">·</span>Executive Communication &amp; Influence, Strategic Planning &amp; Complete Manager (Section)
+          </div>
+        </section>
+      </div>
+
+      <!-- ===================== SIGN-OFF ===================== -->
+      <div class="signoff">
+        <span class="wordmark"><img src="assets/Logo-Primary-Charcoal.svg" alt="Tim Frazer" /></span>
+        <span class="tagline">timothyfrazer.com</span>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
